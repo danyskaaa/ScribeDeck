@@ -1,0 +1,35 @@
+# Dependencies and build output
+node_modules/
+dist/
+builds/
+*.apk
+*.aab
+
+# Android build output (android/.gitignore covers the rest of the native project)
+android/build/
+android/app/build/
+android/.gradle/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+
+# Local config and secrets
+.env
+.env.*
+!.env.example
+*.local
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# Editors and OS
+.vs/
+.idea/
+.directory
+.DS_Store
+Thumbs.db
+
+# Local SDK licence acceptance (machine state)
+android/local-license

@@ -1,0 +1,53 @@
+{
+  "name": "scribedeck",
+  "description": "ScribeDeck: an infinite canvas whiteboard and handwriting notes app (web and Android).",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "cap:sync": "npm run build && cap sync android",
+    "android:open": "cap open android",
+    "android:doctor": "node scripts/android.mjs doctor",
+    "android:debug": "npm run cap:sync && node scripts/android.mjs gradle assembleDebug",
+    "android:install": "npm run cap:sync && node scripts/android.mjs gradle installDebug",
+    "android:release": "npm run cap:sync && node scripts/android.mjs gradle assembleRelease",
+    "android:apk": "node scripts/android.mjs apk",
+    "android:apk:clean": "node scripts/android.mjs apk --clean"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.10",
+    "@capacitor/core": "^7.6.10",
+    "@capacitor/filesystem": "7.1.9",
+    "@capacitor/share": "7.0.4",
+    "@fontsource-variable/roboto-flex": "^5.3.0",
+    "@fontsource/amatic-sc": "^5.3.0",
+    "@fontsource/bad-script": "^5.3.0",
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/comforter-brush": "^5.3.0",
+    "@fontsource/great-vibes": "^5.3.0",
+    "@fontsource/marck-script": "^5.3.0",
+    "@fontsource/neucha": "^5.3.0",
+    "@fontsource/pacifico": "^5.3.0",
+    "opentype.js": "^1.3.4",
+    "polygon-clipping": "0.15.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.10",
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/opentype.js": "^1.3.8",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0"
+  }
+}

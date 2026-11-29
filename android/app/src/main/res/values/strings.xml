@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ScribeDeck</string>
+    <string name="title_activity_main">ScribeDeck</string>
+    <string name="package_name">com.danyskaaa.scribedeck</string>
+    <string name="custom_url_scheme">com.danyskaaa.scribedeck</string>
+</resources>

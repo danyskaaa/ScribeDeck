@@ -1,0 +1,855 @@
+@import 'tailwindcss';
+
+/* ───────────── Mobile / stylus shell ─────────────
+   - No page scroll, pull-to-refresh, rubber-banding or double-tap zoom (touch-action: none).
+   - No text selection, long-press callout or grey tap flash outside editable fields.
+   - Safe areas: the larger of the CSS env() insets and the insets injected by the Android shell
+     (--native-inset-*, set from MainActivity because WebView often reports env() as 0).      */
+:root {
+  --cf-safe-top: max(env(safe-area-inset-top, 0px), var(--native-inset-top, 0px));
+  --cf-safe-right: max(env(safe-area-inset-right, 0px), var(--native-inset-right, 0px));
+  --cf-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--native-inset-bottom, 0px));
+  --cf-safe-left: max(env(safe-area-inset-left, 0px), var(--native-inset-left, 0px));
+  /* The Canvases drawer starts below the top row (12px padding + 48px menu pill + 8px gap). */
+  --cf-drawer-top: calc(var(--cf-safe-top) + 4.25rem);
+}
+
+/* ───────────── Theme: Material 3 ─────────────
+   Google's Material 3 colour roles (as in Keep, Photos, Files: the baseline Google palette),
+   light and dark, and the app's tokens taken from them. Tonal surfaces (surfaceContainer for
+   menus and bars, …Highest for tracks and fields), state layers (on-surface at 8 % / 12 %) for
+   hover and press, 1 px outline-variant edges. The `dark` class on <html> is set by
+   useThemeToggle.                                                                           */
+:root {
+  --md-sys-color-primary: #0b57d0;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d3e3fd;
+  --md-sys-color-on-primary-container: #041e49;
+  --md-sys-color-secondary: #00639b;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #c2e7ff;
+  --md-sys-color-on-secondary-container: #001d35;
+  --md-sys-color-tertiary: #146c2e;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #c4eed0;
+  --md-sys-color-on-tertiary-container: #072711;
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+  --md-sys-color-surface: #f8fafd;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f3f6fc;
+  --md-sys-color-surface-container: #f0f4f9;
+  --md-sys-color-surface-container-high: #e9eef6;
+  --md-sys-color-surface-container-highest: #dde3ea;
+  --md-sys-color-on-surface: #1f1f1f;
+  --md-sys-color-on-surface-variant: #444746;
+  --md-sys-color-outline: #747775;
+  --md-sys-color-outline-variant: #c4c7c5;
+  --md-sys-color-inverse-surface: #303030;
+  --md-sys-color-inverse-on-surface: #f2f2f2;
+  --md-sys-color-scrim: #000000;
+  --md-sys-state-hover: rgb(31 31 31 / 0.08);
+  --md-sys-state-press: rgb(31 31 31 / 0.12);
+  /* Motion (M3): easing curves, and springs for things that move or change shape.
+     Emphasized (containers, pills, morphs); emphasized decelerate (entering) and accelerate
+     (leaving); standard (colours, small changes). The springs are M3's spatial springs, damped
+     (default: ratio 0.8, stiffness 380 → settles with ~1.5 % overshoot; fast: 0.9, 1400), as
+     CSS linear() curves, with a close cubic-bezier where linear() isn't supported. */
+  --m3-ease: cubic-bezier(0.2, 0, 0, 1);
+  --m3-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --m3-emph-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-emph-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --m3-standard: cubic-bezier(0.2, 0, 0, 1);
+  --m3-spring: cubic-bezier(0.3, 1.12, 0.5, 1);
+  --m3-spring-ms: 420ms;
+  --m3-spring-fast: cubic-bezier(0.25, 1, 0.5, 1);
+  --m3-spring-fast-ms: 200ms;
+  /* Tailwind's own transitions (transition-colors, ease-out…) follow M3 too. */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--m3-standard);
+  --ease-out: var(--m3-emph-decel);
+  --ease-in: var(--m3-emph-accel);
+  --ease-in-out: var(--m3-emphasized);
+
+  --cf-canvas-bg: #f9fafb;
+  --cf-grid: rgb(30 40 60 / 0.2);
+  --cf-grid-line: rgb(30 40 60 / 0.08);
+  --cf-grid-major: rgb(30 40 60 / 0.16);
+  --cf-rule: rgb(40 90 170 / 0.2);
+  --cf-papyrus: #efe3c4;
+  --color-panel: var(--md-sys-color-surface-container);
+  --color-text-1: var(--md-sys-color-on-surface);
+  --color-text-3: var(--md-sys-color-on-surface-variant);
+  --color-muted-1: var(--md-sys-color-surface-container-highest);
+  --color-muted-2: var(--md-sys-state-hover);
+  --color-divider: var(--md-sys-color-outline-variant);
+  --color-outline: var(--md-sys-color-outline);
+  --color-selected: var(--md-sys-color-primary);
+  --color-selected-contrast: var(--md-sys-color-on-primary);
+  --color-selected-container: var(--md-sys-color-secondary-container);
+  --color-on-selected-container: var(--md-sys-color-on-secondary-container);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-surface-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-low: var(--md-sys-color-surface-container-low);
+  --color-surface-high: var(--md-sys-color-surface-container-high);
+  --color-warn: var(--md-sys-color-error);
+  --color-on-warn: var(--md-sys-color-on-error);
+  --color-inverse: var(--md-sys-color-inverse-surface);
+  --color-on-inverse: var(--md-sys-color-inverse-on-surface);
+  /* M3 scrim behind modal dialogs and the drawer: the scrim colour (#000) at 32 %. */
+  --color-scrim: rgb(0 0 0 / 0.32);
+  /* Elevation: tone first (the surface-container colours), then a crisp 1 px outline-variant
+     edge and only M3's light level-1 / level-2 shadows: --shadow-1 for small raised things
+     (a handle, a chip), --shadow-2 for floating controls, --shadow-3 for menus and bars,
+     --shadow-4 only for something lifted under the finger (a card being dragged).
+     (They resolve here on :root, so the dark theme's outline-variant applies without
+     redefining them.) */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-2: 0 0 0 1px var(--md-sys-color-outline-variant), 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --shadow-3: 0 0 0 1px var(--md-sys-color-outline-variant), 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --shadow-4: 0 2px 3px rgb(0 0 0 / 0.3), 0 6px 10px 4px rgb(0 0 0 / 0.15);
+  color: var(--color-text-1);
+}
+:root.dark {
+  --md-sys-color-primary: #a8c7fa;
+  --md-sys-color-on-primary: #062e6f;
+  --md-sys-color-primary-container: #0842a0;
+  --md-sys-color-on-primary-container: #d3e3fd;
+  --md-sys-color-secondary: #7fcfff;
+  --md-sys-color-on-secondary: #003355;
+  --md-sys-color-secondary-container: #004a77;
+  --md-sys-color-on-secondary-container: #c2e7ff;
+  --md-sys-color-tertiary: #6dd58c;
+  --md-sys-color-on-tertiary: #0a3818;
+  --md-sys-color-tertiary-container: #0f5223;
+  --md-sys-color-on-tertiary-container: #c4eed0;
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+  --md-sys-color-error-container: #8c1d18;
+  --md-sys-color-on-error-container: #f9dedc;
+  --md-sys-color-surface: #131314;
+  --md-sys-color-surface-container-lowest: #0e0e0e;
+  --md-sys-color-surface-container-low: #1b1b1b;
+  --md-sys-color-surface-container: #1e1f20;
+  --md-sys-color-surface-container-high: #282a2c;
+  --md-sys-color-surface-container-highest: #333537;
+  --md-sys-color-on-surface: #e3e3e3;
+  --md-sys-color-on-surface-variant: #c4c7c5;
+  --md-sys-color-outline: #8e918f;
+  --md-sys-color-outline-variant: #444746;
+  --md-sys-color-inverse-surface: #e3e3e3;
+  --md-sys-color-inverse-on-surface: #303030;
+  --md-sys-state-hover: rgb(227 227 227 / 0.08);
+  --md-sys-state-press: rgb(227 227 227 / 0.12);
+
+  --cf-canvas-bg: #101011;
+  --cf-grid: rgb(220 225 235 / 0.16);
+  --cf-grid-line: rgb(220 225 235 / 0.07);
+  --cf-grid-major: rgb(220 225 235 / 0.14);
+  --cf-rule: rgb(140 180 240 / 0.2);
+  --cf-papyrus: #26211a;
+}
+
+/* The real springs, where linear() easing is supported. */
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --m3-spring: linear(0, 0.0188, 0.0672, 0.1354, 0.2153, 0.3008, 0.3873, 0.4715, 0.551, 0.6242, 0.6904, 0.7492, 0.8004, 0.8445, 0.8817, 0.9128, 0.9383, 0.9589, 0.9752, 0.9878, 0.9974, 1.0043, 1.0092, 1.0124, 1.0142, 1.0151, 1.0151, 1.0146, 1.0137, 1.0126, 1.0114, 1.0101, 1.0087, 1.0075, 1.0063, 1.0053, 1.0043, 1.0035, 1.0027, 1.0021, 1);
+    --m3-spring-fast: linear(0, 0.0156, 0.056, 0.1128, 0.1796, 0.2516, 0.3252, 0.3978, 0.4675, 0.533, 0.5936, 0.6489, 0.6988, 0.7434, 0.7828, 0.8174, 0.8475, 0.8736, 0.8959, 0.9149, 0.931, 0.9446, 0.9559, 0.9653, 0.973, 0.9793, 0.9845, 0.9886, 0.9919, 0.9944, 0.9965, 0.998, 0.9992, 1, 1.0006, 1.001, 1.0013, 1.0015, 1.0015, 1.0015, 1);
+  }
+}
+
+html,
+body,
+#root {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  background: var(--cf-canvas-bg);
+  /* Google's typeface where the device has it, else Roboto Flex (bundled), else Roboto. */
+  font-family: 'Google Sans Text', 'Google Sans', 'Roboto Flex Variable', Roboto, ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+}
+
+.cf-app {
+  padding: var(--cf-safe-top) var(--cf-safe-right) var(--cf-safe-bottom) var(--cf-safe-left);
+}
+
+input,
+textarea,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Scrollable UI lists may still scroll with a finger; the canvas never does. */
+.cf-scroll {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* Horizontal strip (e.g. the font picker): swipe sideways, snap to items, no visible scrollbar. */
+.cf-scroll-x {
+  touch-action: pan-x;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.cf-scroll-x::-webkit-scrollbar {
+  display: none;
+}
+.cf-scroll-x > * {
+  scroll-snap-align: start;
+}
+
+/* ───────────── Sticky notes ───────────── */
+
+/* A paper note pinned to the board: square-ish paper corners, a faint sheen from the top,
+   lifted a little more at the bottom (where it hangs free of the pin). */
+.cf-note {
+  /* The paper's own opacity (NoteShape.paperOpacity), for its sheen and shadow too. */
+  --paper-a: 1;
+  position: relative;
+  box-sizing: border-box;
+  border-radius: 3px;
+  overflow: hidden;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / calc(0.22 * var(--paper-a))),
+    transparent 22%,
+    transparent 78%,
+    rgb(0 0 0 / calc(0.05 * var(--paper-a)))
+  );
+  box-shadow:
+    0 1px 1.5px rgb(0 0 0 / calc(0.1 * var(--paper-a))),
+    0 10px 16px -10px rgb(0 0 0 / calc(0.38 * var(--paper-a))),
+    0 18px 20px -18px rgb(0 0 0 / calc(0.3 * var(--paper-a)));
+}
+.cf-note--bare {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.cf-note__pin {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cf-note__body {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 14px; /* = NOTE_PADDING in canvas/geometry.ts (exports use the same layout) */
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* Note text is centred both ways; its font size is set by fitFont (HtmlShapes.tsx). */
+.cf-note__body--centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.cf-note__fit {
+  max-width: 100%;
+  line-height: 1.25;
+}
+.cf-note__fit .cf-md ul,
+.cf-note__fit .cf-md ol {
+  display: inline-block;
+  text-align: left;
+}
+
+.cf-note__editor {
+  display: block;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.cf-note__editor::placeholder,
+.cf-note__placeholder {
+  color: inherit;
+  opacity: 0.45;
+  margin: 0;
+}
+
+/* Markdown. These rules are unlayered, so they win over Tailwind's preflight reset. */
+.cf-md > :first-child { margin-top: 0; }
+.cf-md > :last-child { margin-bottom: 0; }
+.cf-md p, .cf-md ul, .cf-md ol, .cf-md blockquote, .cf-md pre, .cf-md table { margin: 0 0 0.5em; }
+.cf-md h1, .cf-md h2, .cf-md h3, .cf-md h4 { margin: 0 0 0.35em; line-height: 1.2; }
+.cf-md h1 { font-size: 1.5em; font-weight: 700; }
+.cf-md h2 { font-size: 1.25em; font-weight: 700; }
+.cf-md h3, .cf-md h4 { font-size: 1.08em; font-weight: 600; }
+.cf-md strong { font-weight: 700; }
+.cf-md em { font-style: italic; }
+.cf-md del { text-decoration: line-through; opacity: 0.7; }
+.cf-md a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.cf-md ul { list-style: disc; padding-left: 1.25em; }
+.cf-md ol { list-style: decimal; padding-left: 1.4em; }
+.cf-md li + li { margin-top: 0.15em; }
+.cf-md li > ul, .cf-md li > ol { margin: 0.15em 0 0; }
+.cf-md ul.contains-task-list { list-style: none; padding-left: 0.1em; }
+.cf-md li.task-list-item input[type='checkbox'] {
+  margin: 0 0.45em 0 0;
+  vertical-align: -0.1em;
+  accent-color: currentColor;
+  width: 0.95em;
+  height: 0.95em;
+}
+.cf-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.cf-md pre {
+  padding: 0.5em 0.65em;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.cf-md pre code { padding: 0; background: none; }
+.cf-md blockquote {
+  padding-left: 0.65em;
+  border-left: 3px solid color-mix(in srgb, currentColor 45%, transparent);
+  opacity: 0.85;
+}
+.cf-md hr { border: 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); margin: 0.6em 0; }
+.cf-md table { border-collapse: collapse; font-size: 0.92em; }
+.cf-md th, .cf-md td { border: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding: 0.15em 0.45em; }
+.cf-md th { font-weight: 600; }
+
+/* ───────────── Tool rail ───────────── */
+
+.cf-checker {
+  background: repeating-conic-gradient(#888 0 25%, transparent 0 50%) 0 0 / 8px 8px;
+}
+
+/* Pill sliders (PillSlider.tsx): the native handle is invisible and as wide as the pill drawn
+   over it (--pill-w), so the pill is exactly where the handle is and is what you grab. */
+/* ───────────── Sliders (PillSlider.tsx), Material 3 ─────────────
+   A 28 px row: an 8 px track (secondaryContainer) filled with primary up to the handle, and the
+   handle: a 24 px pill in primary showing the value. The native input's own thumb is invisible
+   and exactly the pill's size. The track sits 4 px in from each side of its box (and the unit
+   label 8 px further), so the pill — even grown while held — never touches the unit, the next
+   control or the menu's edge. Corners are plain pixel radii (12 px → 8 px when held): no
+   percentage or "infinite" radius in any transition, so a corner never flashes square. */
+.cf-pill-range {
+  appearance: none;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.cf-pill-range:disabled {
+  cursor: default;
+}
+.cf-pill-range::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cf-track, var(--md-sys-color-secondary-container));
+}
+.cf-pill-range::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--cf-track, var(--md-sys-color-secondary-container));
+}
+.cf-pill-range::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--pill-w, 32px);
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 12px;
+  opacity: 0;
+}
+.cf-pill-range::-moz-range-thumb {
+  width: var(--pill-w, 32px);
+  height: 24px;
+  border: 0;
+  border-radius: 12px;
+  opacity: 0;
+}
+/* The pill rides on a layer as wide as its travel (the track less one pill), moved with a
+   transform (on the GPU): translateX(f × 100 %) of that layer is f × the travel. A short ease
+   smooths jumps (a tap along the track) and the steps of a drag alike. */
+.cf-pill-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 140ms var(--m3-emphasized);
+}
+.cf-pill-range:active ~ .cf-pill-rail,
+.cf-pill-range:active ~ .cf-pill-fill {
+  transition-duration: 70ms;
+}
+/* The filled part of the track, up to the middle of the pill (clipped, also on the GPU). */
+.cf-pill-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  background: var(--md-sys-color-primary);
+  will-change: clip-path;
+  transition: clip-path 140ms var(--m3-emphasized);
+}
+.cf-pill-range:disabled ~ .cf-pill-fill {
+  opacity: 0.38;
+}
+.cf-pill {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  pointer-events: none;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-primary);
+  /* A 2 px ring in the menu's colour sets it off the track. */
+  box-shadow: 0 0 0 2px var(--color-panel), 0 1px 3px rgb(0 0 0 / 0.25);
+  will-change: transform, border-radius;
+  transition:
+    scale var(--m3-spring-fast-ms) var(--m3-spring-fast),
+    border-radius 250ms var(--m3-emphasized),
+    background-color 140ms,
+    color 140ms;
+}
+/* Held: a little bigger, its corners tighter (12 px → 8 px). */
+.cf-pill-range:active ~ .cf-pill-rail .cf-pill,
+.cf-pill-range:focus-visible ~ .cf-pill-rail .cf-pill {
+  scale: 1.06;
+  border-radius: 8px;
+}
+.cf-pill-range:disabled ~ .cf-pill-rail .cf-pill {
+  opacity: 0.38;
+}
+
+/* The radial quick menu: its buttons fade and scale in (nothing flies out from anywhere). */
+/*
+ * Dialogs on phones (under 640 px): full-bleed sheets, their content clear of the status bar,
+ * cutouts and the gesture bar; an action row (.cf-sheet-bar) stays pinned to the bottom edge,
+ * full width, so every button is in reach while the rest scrolls.
+ */
+@media (max-width: 639.98px) {
+  .cf-sheet {
+    --cf-sheet-pad: 1rem;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    padding: calc(var(--cf-safe-top) + var(--cf-sheet-pad)) calc(var(--cf-safe-right) + var(--cf-sheet-pad))
+      calc(var(--cf-safe-bottom) + var(--cf-sheet-pad)) calc(var(--cf-safe-left) + var(--cf-sheet-pad));
+  }
+  .cf-sheet-bar {
+    position: sticky;
+    bottom: calc(-1 * (var(--cf-safe-bottom) + var(--cf-sheet-pad, 1rem)));
+    z-index: 1;
+    /* (Sides and bottom only: the top margin is the layout's, e.g. mt-auto to sit at the bottom.) */
+    margin-right: calc(-1 * (var(--cf-safe-right) + var(--cf-sheet-pad, 1rem)));
+    margin-bottom: calc(-1 * (var(--cf-safe-bottom) + var(--cf-sheet-pad, 1rem)));
+    margin-left: calc(-1 * (var(--cf-safe-left) + var(--cf-sheet-pad, 1rem)));
+    padding: 0.625rem calc(var(--cf-safe-right) + var(--cf-sheet-pad, 1rem)) calc(var(--cf-safe-bottom) + 0.75rem)
+      calc(var(--cf-safe-left) + var(--cf-sheet-pad, 1rem));
+    background: var(--color-surface-high);
+    box-shadow: 0 -1px 0 var(--color-divider);
+  }
+}
+
+/* Stylus diagnostics: a signal arriving lights its card up, then it settles. */
+@keyframes cf-stylus-flash {
+  from {
+    transform: scale(0.96);
+    filter: brightness(1.25);
+  }
+  to {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cf-radial-in {
+  from { opacity: 0; scale: 0.92; }
+  to   { opacity: 1; scale: 1; }
+}
+/* The custom-colour panel slides out of the menu it belongs to (from its left or right side). */
+@keyframes cf-flyout-right {
+  from { opacity: 0; translate: -12px 0; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes cf-flyout-left {
+  from { opacity: 0; translate: 12px 0; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes cf-flyout-below {
+  from { opacity: 0; translate: 0 -12px; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes cf-flyout-above {
+  from { opacity: 0; translate: 0 12px; scale: 0.92; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+
+@keyframes cf-pop {
+  /* Uses `transform` only; Tailwind v4 centres with the separate `translate` property. */
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes cf-pop-out {
+  from { opacity: 1; transform: none; }
+  to   { opacity: 0; transform: scale(0.92); }
+}
+
+/* Sidebar scrolls on short windows, without a visible scrollbar. */
+.cf-rail { scrollbar-width: none; }
+.cf-rail::-webkit-scrollbar { display: none; }
+
+/* Voice input sheet. */
+@keyframes cf-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* The overlapping-objects list slides in from the right edge. */
+@keyframes cf-slide-in {
+  from { opacity: 0; transform: translateX(16px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Voice indicator: grows out of the microphone button's side. */
+@keyframes cf-voice-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ───────────── Material 3 components ───────────── */
+
+/* Section titles: M3 label style (title case as written, medium weight, no spaced capitals). */
+.uppercase.tracking-wide {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* State layers (M3) on everything you can press: its content colour over its background at
+   8 % on hover, 12 % on keyboard focus and while pressed. Painted as a background image, so it follows the control's own shape. Swatches set
+   their own background inline and keep their colour. Zero specificity: a component's own
+   rules win. */
+:where(button, [role='menuitem'], [role='menuitemradio'], [role='option'], [role='radio'], [role='tab'], a[href], summary):not(:disabled) {
+  --cf-state: 0%;
+}
+@media (hover: hover) {
+  :where(button, [role='menuitem'], [role='menuitemradio'], [role='option'], [role='radio'], [role='tab'], a[href], summary):not(:disabled):hover {
+    --cf-state: 8%;
+    background-image: linear-gradient(color-mix(in srgb, currentColor var(--cf-state), transparent) 0 0);
+  }
+}
+:where(button, [role='menuitem'], [role='menuitemradio'], [role='option'], [role='radio'], [role='tab'], a[href], summary):not(:disabled):is(:focus-visible, :active) {
+  --cf-state: 12%;
+  background-image: linear-gradient(color-mix(in srgb, currentColor var(--cf-state), transparent) 0 0);
+}
+/* Press feedback: a slight compression (fast spring back). */
+:where(button, [role='menuitem'], [role='option'], [role='radio'], [role='tab']):not(:disabled):active {
+  scale: 0.96;
+}
+:where(button, [role='menuitem'], [role='option'], [role='radio'], [role='tab']) {
+  transition-property: color, background-color, border-color, outline-color, box-shadow, opacity, scale, border-radius;
+  transition-duration: 200ms, 200ms, 200ms, 200ms, 200ms, 200ms, var(--m3-spring-fast-ms), 350ms;
+  transition-timing-function: var(--m3-standard), var(--m3-standard), var(--m3-standard), var(--m3-standard), var(--m3-standard), var(--m3-standard), var(--m3-spring-fast), var(--m3-emphasized);
+}
+
+/* Pop-ups and menus: in with emphasized decelerate (scale 0.92 → 1 from where they open,
+   with a fade), out with emphasized accelerate (Presence.tsx keeps them up while it plays). */
+.cf-enter {
+  animation: cf-pop 280ms var(--m3-emph-decel) both;
+}
+[data-cf-closing] > * {
+  animation: cf-pop-out 170ms var(--m3-emph-accel) both !important;
+  pointer-events: none !important;
+}
+
+/* Toggle buttons (the toolbar's tools, RailButton): round, and selected → a 12 px rounded square
+   filled with secondaryContainer (M3 toggle button shape morph). Both radii are plain pixels
+   (18 px is a circle at 36 px), so the morph never passes through a square corner. */
+.cf-toggle {
+  border-radius: 18px;
+  will-change: transform, border-radius;
+  transition:
+    border-radius 350ms var(--m3-emphasized),
+    background-color 200ms var(--m3-standard),
+    color 200ms var(--m3-standard),
+    scale var(--m3-spring-fast-ms) var(--m3-spring-fast);
+}
+.cf-toggle[aria-pressed='true'] {
+  border-radius: 12px;
+  background-color: var(--color-selected-container);
+  color: var(--color-on-selected-container);
+}
+
+/* The switch (Switch.tsx): M3 dimensions. Thumb centre: 16 px from the left off, 36 px on. */
+.cf-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 32px;
+  margin: 4px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  border: 2px solid var(--md-sys-color-outline);
+  background-color: var(--md-sys-color-surface-container-highest);
+  overflow: visible;
+  cursor: pointer;
+  transition: background-color 200ms var(--m3-standard), border-color 200ms var(--m3-standard);
+}
+.cf-switch[aria-checked='true'] {
+  border-color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-primary);
+}
+.cf-switch:not(:disabled):active {
+  background-image: none;
+}
+.cf-switch-thumb {
+  position: absolute;
+  /* A 24 px box centred in the track (inside the 2 px border), scaled to 16 px when off. */
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--md-sys-color-outline);
+  transform: translateX(0) scale(0.6667);
+  will-change: transform;
+  transition: transform var(--m3-spring-ms) var(--m3-spring), background-color 200ms var(--m3-standard);
+}
+.cf-switch[aria-checked='true'] .cf-switch-thumb {
+  background: var(--md-sys-color-on-primary);
+  transform: translateX(20px) scale(1);
+}
+.cf-switch:active .cf-switch-thumb {
+  transform: translateX(0) scale(1.1667);
+}
+.cf-switch[aria-checked='true']:active .cf-switch-thumb {
+  transform: translateX(20px) scale(1.1667);
+}
+/* The 40 px state-layer halo round the thumb (hover 8 %, press 12 %). */
+.cf-switch::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--md-sys-color-on-surface);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--m3-standard), transform var(--m3-spring-ms) var(--m3-spring);
+}
+.cf-switch[aria-checked='true']::after {
+  background: var(--md-sys-color-primary);
+  transform: translateX(20px);
+}
+.cf-switch:hover::after {
+  opacity: 0.08;
+}
+.cf-switch:active::after {
+  opacity: 0.12;
+}
+
+/* The radial quick menu (RadialMenu.tsx): items are circles (radius = half their size, in px:
+   --cf-r) and morph to a rounded square (60 % of it, still px) under the finger. */
+.cf-radial-item {
+  border-radius: var(--cf-r, 24px);
+  will-change: transform, border-radius;
+  transition:
+    transform 200ms var(--m3-emphasized),
+    border-radius 350ms var(--m3-emphasized),
+    background-color 200ms var(--m3-standard),
+    color 200ms var(--m3-standard);
+}
+/* Under the finger: the active-tool tone (secondaryContainer), a rounded square. */
+.cf-radial-item[data-on] {
+  border-radius: calc(var(--cf-r, 24px) * 0.6);
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  box-shadow: var(--shadow-2);
+}
+
+/* ───────────── Theme switch (useThemeToggle.ts) ─────────────
+   Light ↔ dark animates over 300 ms with M3 emphasized easing, the whole window together.
+   With View Transitions: the old and new look crossfade as two composited snapshots (nothing
+   is laid out again; the canvas, its stickers and text and the paper switch exactly with the
+   panels). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--m3-emphasized);
+}
+/* From the theme button: a circular reveal. The old look stays still underneath, the new one
+   is uncovered by a growing circle (its clip-path animated from useThemeToggle.ts); no fading,
+   no blending, so the circle's edge stays sharp. */
+:root.cf-theme-reveal::view-transition-old(root),
+:root.cf-theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.cf-theme-reveal::view-transition-old(root) {
+  z-index: 0;
+}
+:root.cf-theme-reveal::view-transition-new(root) {
+  z-index: 1;
+}
+/* While a View Transition switch runs, no element runs its own transitions: the new look is
+   captured settled (nothing fades a second time inside the circle or lags behind it). */
+:root.cf-theme-switching *,
+:root.cf-theme-switching *::before,
+:root.cf-theme-switching *::after {
+  transition: none !important;
+}
+
+/* Without them: colours alone transition, for the 300 ms of the switch (never width, height,
+   padding or anything else that lays out; shadows switch at once, so they can't flicker). The
+   paper's colour tokens are registered as colours so its grid lines and dots interpolate too;
+   the canvas crossfades from a snapshot of itself. */
+@property --cf-canvas-bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f9fafb;
+}
+@property --cf-grid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --cf-grid-line {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --cf-grid-major {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --cf-rule {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --cf-papyrus {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #efe3c4;
+}
+:root.cf-theme-anim {
+  transition:
+    --cf-canvas-bg 300ms var(--m3-emphasized),
+    --cf-grid 300ms var(--m3-emphasized),
+    --cf-grid-line 300ms var(--m3-emphasized),
+    --cf-grid-major 300ms var(--m3-emphasized),
+    --cf-rule 300ms var(--m3-emphasized),
+    --cf-papyrus 300ms var(--m3-emphasized);
+}
+.cf-theme-anim body,
+.cf-theme-anim body *,
+.cf-theme-anim body *::before,
+.cf-theme-anim body *::after {
+  transition-property: background-color, color, border-color, outline-color, fill, stroke, text-decoration-color, caret-color !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: var(--m3-emphasized) !important;
+  transition-delay: 0s !important;
+}
+
+/* ───────────── Reduced motion ─────────────
+   prefers-reduced-motion: reduce turns off the decorative motion (pops scaling in, flyouts
+   sliding, press compression, spring overshoot, shape morphs, the stylus flash) and keeps the
+   feedback that says where something is or went: entrances still fade, the drawer still slides
+   in from its edge, a segmented control's highlight and a slider's handle still move, all
+   without overshoot. The theme switch drops its wave for a colour crossfade (useThemeToggle). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m3-spring: var(--m3-emphasized);
+    --m3-spring-fast: var(--m3-standard);
+  }
+  /* Pop-ups, menus, flyouts, the radial menu: a plain fade, no scale or travel. */
+  .cf-enter,
+  [class*='cf-slide-in'],
+  [class*='cf-radial-in'],
+  [class*='cf-voice-in'],
+  [style*='cf-flyout'] {
+    animation: cf-fade 150ms var(--m3-standard) both !important;
+  }
+  [data-cf-closing] > * {
+    animation: cf-fade 100ms var(--m3-standard) reverse both !important;
+  }
+  [class*='cf-stylus-flash'],
+  .animate-pulse {
+    animation: none !important;
+  }
+  /* No press compression, no growing handle. */
+  :where(button, [role='menuitem'], [role='option'], [role='radio'], [role='tab']):not(:disabled):active,
+  .cf-pill-range:active ~ .cf-pill-rail .cf-pill,
+  .cf-pill-range:focus-visible ~ .cf-pill-rail .cf-pill {
+    scale: none;
+  }
+  /* Shape morphs switch at once; the colour change still says "selected". */
+  .cf-toggle,
+  .cf-pill,
+  :where(button, [role='menuitem'], [role='option'], [role='radio'], [role='tab']) {
+    transition:
+      color 200ms var(--m3-standard),
+      background-color 200ms var(--m3-standard),
+      border-color 200ms var(--m3-standard),
+      box-shadow 200ms var(--m3-standard),
+      opacity 200ms var(--m3-standard);
+  }
+  .cf-radial-item {
+    transition:
+      transform 200ms var(--m3-standard),
+      background-color 200ms var(--m3-standard),
+      color 200ms var(--m3-standard);
+  }
+}
