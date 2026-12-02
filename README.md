@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/icon.svg" alt="ScribeDeck icon" width="96" height="96" />
+
 # ScribeDeck
 
 **An infinite canvas for your handwriting, sketches and notes. Built for the pen, on Android tablets and the web.**
@@ -105,7 +107,8 @@ src/canvas/        canvas engine: rendering, input, tools, store (no React)
 src/components/    React UI: tool rail, menus, popovers, dialogs
 src/hooks/ src/lib/   theme, persistence, files, fonts, handwriting
 android/           Capacitor Android project (native stylus, files, speech, handwriting plugins)
-docs/              GitHub Pages: the interactive showcase (index.html) and screenshots
+docs/              GitHub Pages: the interactive showcase (index.html), app icon and screenshots
+public/            favicon and touch icon (copied into the web build)
 scripts/           cross-platform Android build helper
 ```
 
