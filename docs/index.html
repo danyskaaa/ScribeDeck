@@ -387,64 +387,11 @@ section.block { padding: 112px 0 0; }
   box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
 }
 
-.built { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 40px; }
+.built { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-top: 40px; }
 .built article { padding: 24px; border-radius: 24px; background: var(--md-sys-color-surface-container); }
 .built h3 { font-size: 17px; font-weight: 600; }
 .built p { margin-top: 6px; font-size: 15px; color: var(--md-sys-color-on-surface-variant); }
 .built code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.86em; padding: 2px 6px; border-radius: 6px; background: color-mix(in srgb, var(--md-sys-color-on-surface) 7%, transparent); }
-
-/* ───────── Slide exporter ───────── */
-.exporter {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-top: 32px;
-  padding: 12px 12px 12px 20px;
-  border-radius: 28px;
-  background: var(--md-sys-color-surface-container);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
-}
-.exporter .label { display: flex; align-items: center; gap: 12px; margin-right: auto; font-weight: 500; }
-.exporter .label svg { width: 24px; height: 24px; color: var(--md-sys-color-primary); }
-.seg { display: inline-flex; padding: 3px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--md-sys-color-outline); }
-.seg button {
-  height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 17px;
-  font: 500 13px/1 var(--font);
-  color: var(--md-sys-color-on-surface-variant);
-  background: transparent;
-  cursor: pointer;
-  transition: background-color 250ms var(--m3-standard), color 250ms var(--m3-standard);
-}
-.seg button[aria-checked='true'] { color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); }
-.seg button:focus-visible { outline: 2px solid var(--md-sys-color-primary); }
-.slides {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
-  gap: 20px;
-  margin-top: 20px;
-}
-.slides[hidden] { display: none; }
-.slide-card {
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--md-sys-color-surface-container-low);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent);
-  animation: card-in 500ms var(--m3-emph-decel) both;
-}
-.slide-card:nth-child(2) { animation-delay: 60ms; }
-.slide-card:nth-child(3) { animation-delay: 120ms; }
-.slide-card:nth-child(4) { animation-delay: 180ms; }
-.slide-card:nth-child(5) { animation-delay: 240ms; }
-@keyframes card-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
-.slide-card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--md-sys-color-surface-container-high); }
-.slide-card .meta { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 20px; }
-.slide-card .meta div { margin-right: auto; min-width: 0; }
-.slide-card h3 { font-size: 16px; font-weight: 600; }
-.slide-card p { font-size: 13px; color: var(--md-sys-color-on-surface-variant); }
 
 footer { margin: 120px 0 0; padding: 32px 0 48px; border-top: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 60%, transparent); color: var(--md-sys-color-on-surface-variant); font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
@@ -454,11 +401,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 ::view-transition-old(root) { z-index: 0; }
 ::view-transition-new(root) { z-index: 1; }
 
-#sampler, #scratch { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+#sampler { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .tilt, .floor { animation: none; }
-  .caption .fade, .slide-card { animation-name: fade-only; }
+  .caption .fade { animation-name: fade-only; }
   @keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
   .btn:active, .icon-btn:active, .tab:active { scale: none; }
   .feature:hover { translate: none; }
@@ -478,7 +425,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
     <a href="#tour">Tour</a>
     <a href="#features">Features</a>
     <a href="#built">Engineering</a>
-    <a href="#slides">Portfolio slides</a>
   </nav>
   <button class="icon-btn theme" id="pageTheme" type="button" aria-label="Switch page theme" title="Switch page theme">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="pageThemeIcon" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -495,7 +441,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
         Watch the tour
       </a>
-      <a class="btn tonal" href="#slides">Portfolio slides</a>
+      <a class="btn tonal" href="#features">Explore features</a>
       <a class="btn outlined" href="https://github.com/danyskaaa/ScribeDeck" rel="noopener">Source on GitHub</a>
     </div>
   </section>
@@ -540,30 +486,6 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
       <article><h3>View Transitions theme wave</h3><p><code>document.startViewTransition</code> with a circular clip-path reveal from the button, and a colour crossfade where it's unsupported.</p></article>
     </div>
   </section>
-
-  <section class="block wrap" id="slides">
-    <div class="section-head">
-      <span class="kicker">For image-only portfolios</span>
-      <h2>Portfolio slides, one click each.</h2>
-      <p>Five pre-composed 16:9 marketing cards, drawn from the same scene as the live demo and rasterised right here in your browser: no screenshots, no external tools.</p>
-    </div>
-    <div class="exporter">
-      <div class="label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 15l5-4 4 3 3-2 6 5"/><circle cx="15.5" cy="9" r="1.5"/></svg>
-        PNG size
-      </div>
-      <div class="seg" role="radiogroup" aria-label="PNG size">
-        <button type="button" role="radio" aria-checked="false" data-scale="1">1920 × 1080</button>
-        <button type="button" role="radio" aria-checked="true" data-scale="2">3840 × 2160</button>
-      </div>
-      <button class="btn" id="exportToggle" type="button" aria-expanded="false" aria-controls="slideGrid">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-        Export Portfolio Slides (PNG)
-      </button>
-      <button class="btn tonal" id="downloadAll" type="button" hidden>Download all</button>
-    </div>
-    <div class="slides" id="slideGrid" hidden></div>
-  </section>
 </main>
 
 <footer>
@@ -574,14 +496,12 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space
 </footer>
 
 <svg id="sampler" aria-hidden="true"><path id="samplerPath" d="M0 0"/></svg>
-<svg id="scratch" aria-hidden="true"></svg>
 
 <script>
 'use strict'
 /* =====================================================================================
-   ScribeDeck showcase. One SVG scene builder drives both the live tablet animation and
-   the PNG slides. Every frame is a pure function of (chapter, time), so the chapter tabs
-   can jump anywhere and the slides reuse exact demo states.
+   ScribeDeck showcase. One SVG scene builder drives the live tablet animation. Every frame
+   is a pure function of (chapter, time), so the chapter tabs can jump anywhere.
    ===================================================================================== */
 
 // ───────── Maths & motion (M3 curves, damped springs) ─────────
@@ -824,7 +744,7 @@ function initStrokes() {
   }
 }
 
-// ───────── The device scene (SVG string). Same markup for the live demo and the slides. ─────────
+// ───────── The device scene (SVG string) ─────────
 function buildDevice(px) {
   const I = (id) => `${px}-${id}`
   const ic = (cx, cy, name, attrs = '') => `<g transform="translate(${cx - 9} ${cy - 9}) scale(0.75)" fill="none" stroke="var(--t1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${attrs}>${ICON[name]}</g>`
@@ -1310,210 +1230,7 @@ themeBtn.addEventListener('click', () => {
   }).catch(() => {})
 })
 
-// ───────── Portfolio slides (1920 × 1080 SVG → PNG, no dependencies) ─────────
-const scratch = document.getElementById('scratch')
-/** The device in a given state, serialised as an SVG <g> (ids prefixed, so several fit one slide). */
-function deviceMarkup(px, state) {
-  scratch.innerHTML = buildDevice(px)
-  const d = makeDev(scratch, px)
-  apply(d, state)
-  const out = new XMLSerializer().serializeToString(scratch.firstElementChild)
-  scratch.innerHTML = ''
-  return out
-}
-const SL = { W: 1920, H: 1080, ink: '#1f1f1f', sub: '#444746', pri: '#0b57d0' }
-const txt = (x, y, size, weight, fill, s, extra = '') => `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${extra}>${esc(s)}</text>`
-function logo(x, y, s = 1, word = true, fill = SL.ink) {
-  return `<g transform="translate(${x} ${y}) scale(${s})"><rect width="64" height="64" rx="20" fill="#0b57d0"/><path d="M15 40c6-12 10-15 13-9s6 8 10-1 7-9 11-3" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="49" cy="18" r="4" fill="#a8c7fa"/>${word ? `<text x="84" y="44" font-family="${FONT}" font-size="34" font-weight="600" letter-spacing="-0.5" fill="${fill}">ScribeDeck</text>` : ''}</g>`
-}
-function chipRow(x, y, items, fill = '#ffffff', stroke = '#c4c7c5', color = SL.sub) {
-  let cx = x
-  return items.map((s) => {
-    const w = measure(s, 22, 500) + 40
-    const g = `<rect x="${cx}" y="${y}" width="${f1(w)}" height="48" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${txt(f1(cx + 20), y + 31, 22, 500, color, s)}`
-    cx += w + 12
-    return g
-  }).join('')
-}
-function bullets(x, y, items, color = SL.sub, dot = SL.pri) {
-  return items.map((s, i) => `<circle cx="${x + 8}" cy="${y + i * 58 - 9}" r="6" fill="${dot}"/>${txt(x + 30, y + i * 58, 28, 400, color, s)}`).join('')
-}
-function placed(px, state, x, y, scale, rot = 0) {
-  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${scale})">
-    <ellipse cx="${DW / 2}" cy="${DH + 40}" rx="${DW * 0.46}" ry="60" fill="rgb(20 30 60 / 0.28)" filter="url(#sl-soft)"/>
-    ${deviceMarkup(px, state)}</g>`
-}
-const footer = (n, dark = false) => txt(120, 1020, 20, 500, dark ? '#c4c7c5' : SL.sub, 'ScribeDeck · github.com/danyskaaa/ScribeDeck') + txt(1800, 1020, 20, 600, dark ? '#c4c7c5' : SL.sub, `0${n} / 05`, 'text-anchor="end"')
-const slideDefs = `<defs><filter id="sl-soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="28"/></filter></defs>`
-const wrapSlide = (body, bg = '#f8fafd') => `<svg xmlns="http://www.w3.org/2000/svg" width="${SL.W}" height="${SL.H}" viewBox="0 0 ${SL.W} ${SL.H}">${slideDefs}<rect width="${SL.W}" height="${SL.H}" fill="${bg}"/>${body}</svg>`
-const stateWith = (ch, tt, theme, patch = {}) => Object.assign(stateAt(ch, tt, theme), patch)
-
-const SLIDES = [
-  {
-    id: 'hero', title: 'Hero overview', desc: 'Tablet + stylus, title and tagline',
-    build: () => wrapSlide(
-      `<path d="${cookie(1460, 560, 560, 12, 0.045)}" fill="#d3e3fd"/>
-       <path d="${cookie(-30, 960, 110, 8, 0.12, 0.3)}" fill="#c4eed0"/>
-       <rect x="1180" y="60" width="420" height="120" rx="60" fill="#c2e7ff" transform="rotate(-12 1390 120)"/>
-       ${logo(120, 110)}
-       ${txt(120, 330, 24, 600, SL.pri, 'INFINITE CANVAS · HANDWRITING NOTES', 'letter-spacing="2"')}
-       ${txt(116, 430, 96, 500, SL.ink, 'Think in ink,', 'letter-spacing="-3"')}
-       ${txt(116, 530, 96, 500, SL.ink, 'on a canvas that', 'letter-spacing="-3"')}
-       ${txt(116, 630, 96, 500, SL.pri, 'never ends.', 'letter-spacing="-3"')}
-       ${txt(120, 712, 30, 400, SL.sub, 'Pressure-true ink, snap-to-grid shapes and handwriting')}
-       ${txt(120, 754, 30, 400, SL.sub, 'that becomes type, for Android tablets and the web.')}
-       ${chipRow(120, 812, ['Stylus-first', 'Material 3 Expressive', 'Light & dark'])}
-       ${placed('s1', stateWith(3, 8.2, 'light', { card: { op: 0, k: 1 }, pen: { x: 1010, y: 520, lift: 0.7, op: 1 } }), 905, 250, 0.68, -3)}
-       ${footer(1)}`),
-  },
-  {
-    id: 'canvas', title: 'Infinite canvas & 5 × 5 snap', desc: 'Rough shapes snapping onto the grid',
-    build: () => {
-      const st = stateWith(1, 9.4, 'light', { cueA: 0.9, cueB: 0.9, pen: { x: 980, y: 470, lift: 0.8, op: 1 }, hud: { text: 'Snapped to the 5 × 5 grid', icon: 'grid', op: 1, k: 1 } })
-      return wrapSlide(
-        `<path d="${cookie(1700, 180, 260, 6, 0.12)}" fill="#c4eed0"/>
-         <path d="${cookie(200, 980, 220, 10, 0.07)}" fill="#c2e7ff"/>
-         ${logo(120, 110, 0.75)}
-         ${txt(120, 300, 24, 600, SL.pri, 'INFINITE CANVAS', 'letter-spacing="2"')}
-         ${txt(116, 390, 80, 500, SL.ink, 'Sketch roughly.', 'letter-spacing="-2.5"')}
-         ${txt(116, 478, 80, 500, SL.pri, 'Land precisely.', 'letter-spacing="-2.5"')}
-         ${bullets(124, 580, ['Pressure-true ink from Pointer Events', 'Rough boxes & arrows recognised', 'Snapped to squared paper’s 5 × 5 grid', 'Pan, pinch and twist without limits'])}
-         ${placed('s2', st, 900, 250, 0.68, 0)}
-         ${(() => { const c = [790, 836], k = [900 + (BZ + 512) * 0.68, 250 + (BZ + 320) * 0.68], a = Math.atan2(k[1] - c[1], k[0] - c[0]); return `<path d="M${f1(c[0] + Math.cos(a) * 132)} ${f1(c[1] + Math.sin(a) * 132)}L${f1(k[0])} ${f1(k[1])}" stroke="#0b57d0" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="${f1(k[0])}" cy="${f1(k[1])}" r="9" fill="none" stroke="#0b57d0" stroke-width="3"/>` })()}
-         <g transform="translate(790 836)">
-           <circle r="130" fill="#ffffff" stroke="#0b57d0" stroke-width="4"/>
-           <clipPath id="loupe"><circle r="127"/></clipPath>
-           <g clip-path="url(#loupe)"><g transform="scale(2.2) translate(-512 -320)" style="${themeStyle('light')}"><rect x="-200" y="-200" width="${SW + 400}" height="${SH + 400}" fill="var(--bg)"/><use href="#s2-content"/></g></g>
-           <circle r="130" fill="none" stroke="#0b57d0" stroke-width="4"/>
-         </g>
-         ${txt(790, 1000, 22, 600, SL.pri, 'Corner lands on the grid', 'text-anchor="middle"')}
-         ${footer(2)}`)
-    },
-  },
-  {
-    id: 'handwriting', title: 'Handwriting font creator & OCR', desc: 'Ink transforming into typography',
-    build: () => {
-      const ink = outline(S.hello.map((p) => [p.x, p.y]), S.hello.map((p) => p.w))
-      return wrapSlide(
-        `<path d="${cookie(1720, 900, 300, 9, 0.08)}" fill="#d3e3fd"/>
-         <path d="${cookie(1600, 120, 120, 5, 0.14)}" fill="#c4eed0"/>
-         ${logo(120, 110, 0.75)}
-         ${txt(120, 300, 24, 600, SL.pri, 'HANDWRITING', 'letter-spacing="2"')}
-         ${txt(116, 390, 80, 500, SL.ink, 'Write it.', 'letter-spacing="-2.5"')}
-         ${txt(116, 478, 80, 500, SL.pri, 'Read it as type.', 'letter-spacing="-2.5"')}
-         <rect x="120" y="540" width="740" height="400" rx="40" fill="#f0f4f9" stroke="#c4c7c5" stroke-width="1.5"/>
-         <g transform="translate(170 590) scale(1.25) translate(-520 -118)"><path d="${ink}" fill="#1d1d1d"/></g>
-         ${txt(170, 780, 20, 600, SL.sub, 'YOUR INK', 'letter-spacing="1.5"')}
-         <path d="M520 680h70M570 660l20 20-20 20" fill="none" stroke="#0b57d0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-         <text x="616" y="708" font-family="${HAND}" font-size="90" fill="#1d1d1d">hello</text>
-         ${txt(626, 780, 20, 600, SL.sub, 'YOUR FONT', 'letter-spacing="1.5"')}
-         <rect x="170" y="830" width="640" height="64" rx="32" fill="#c2e7ff"/>
-         ${txt(490, 872, 24, 500, '#001d35', 'On-device recognition · glyph font creator', 'text-anchor="middle"')}
-         ${placed('s3', stateWith(3, 4.8, 'light', { card: { op: 1, k: 1 }, pen: { x: 1250, y: 470, lift: 1, op: 1 } }), 960, 280, 0.64, 2)}
-         ${footer(3)}`)
-    },
-  },
-  {
-    id: 'themes', title: 'Dual theme showcase', desc: 'Light & dark Material 3, side by side',
-    build: () => {
-      const st = (th) => stateWith(3, 8.2, th, { pen: { x: 0, y: 0, lift: 0, op: 0 } })
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${SL.W}" height="${SL.H}" viewBox="0 0 ${SL.W} ${SL.H}">${slideDefs}
-        <rect width="${SL.W}" height="${SL.H}" fill="#f8fafd"/>
-        <circle cx="1980" cy="-80" r="1240" fill="#131314"/>
-        <circle cx="1980" cy="-80" r="1300" fill="none" stroke="#0b57d0" stroke-opacity="0.25" stroke-width="3"/>
-        <circle cx="1980" cy="-80" r="1370" fill="none" stroke="#0b57d0" stroke-opacity="0.12" stroke-width="3"/>
-        ${logo(120, 110, 0.75)}
-        ${txt(120, 300, 24, 600, SL.pri, 'THEMES', 'letter-spacing="2"')}
-        ${txt(116, 390, 80, 500, SL.ink, 'Light and dark,', 'letter-spacing="-2.5"')}
-        ${txt(116, 478, 80, 500, SL.pri, 'one circular wave.', 'letter-spacing="-2.5"')}
-        ${placed('s4a', st('light'), 110, 560, 0.5, -3)}
-        ${placed('s4b', st('dark'), 1040, 300, 0.56, 3)}
-        ${chipRow(470, 1004, ['Light'], '#ffffff', '#c4c7c5')}
-        ${chipRow(1640, 860, ['Dark'], '#1e1f20', '#444746', '#e3e3e3')}
-        ${txt(1800, 150, 26, 500, '#c4c7c5', 'Material 3 palettes · 480 ms View Transitions reveal', 'text-anchor="end"')}
-        ${txt(1800, 1020, 20, 600, '#c4c7c5', '04 / 05', 'text-anchor="end"')}
-      </svg>`
-    },
-  },
-  {
-    id: 'gestures', title: 'Zero-wait gestures', desc: 'Two-finger undo, pen barrel shortcuts',
-    build: () => wrapSlide(
-      `<path d="${cookie(1740, 200, 230, 8, 0.1)}" fill="#c2e7ff"/>
-       <path d="${cookie(180, 960, 200, 6, 0.13)}" fill="#d3e3fd"/>
-       ${logo(120, 110, 0.75)}
-       ${txt(120, 300, 24, 600, SL.pri, 'GESTURES', 'letter-spacing="2"')}
-       ${txt(116, 390, 80, 500, SL.ink, 'Gestures that', 'letter-spacing="-2.5"')}
-       ${txt(116, 478, 80, 500, SL.pri, 'never wait.', 'letter-spacing="-2.5"')}
-       ${bullets(124, 580, ['Two-finger tap → Undo, instantly', 'Palms on the glass are ignored', 'Pen button → Selection mode', 'Map barrel taps to Redo, eraser, palette'])}
-       ${placed('s5', stateWith(2, 1.38, 'light', { hud: { text: 'Undo: two-finger tap', icon: 'undo', op: 1, k: 1 }, pen: { x: 1010, y: 566, lift: 0.8, op: 1 }, rings: [{ r: 18, op: 0.7 }] }), 900, 250, 0.68, 0)}
-       ${footer(5)}`),
-  },
-]
-
-let slideScale = 2
-const grid = document.getElementById('slideGrid'), toggle = document.getElementById('exportToggle'), allBtn = document.getElementById('downloadAll')
-const svgCache = {}
-function slideSVG(i) { return svgCache[i] || (svgCache[i] = SLIDES[i].build()) }
-const svgURL = (svg) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
-function buildGrid() {
-  grid.innerHTML = SLIDES.map((s, i) => `<article class="slide-card">
-    <img class="shot" alt="${esc(s.title)} slide preview" data-i="${i}" />
-    <div class="meta"><div><h3>${i + 1}. ${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>
-    <button class="btn small" type="button" data-dl="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download PNG</button></div>
-  </article>`).join('')
-  grid.querySelectorAll('img[data-i]').forEach((img) => { img.src = svgURL(slideSVG(+img.dataset.i)) })
-}
-async function rasterise(i) {
-  const img = new Image()
-  img.src = svgURL(slideSVG(i))
-  await img.decode()
-  const c = document.createElement('canvas')
-  c.width = SL.W * slideScale
-  c.height = SL.H * slideScale
-  const g = c.getContext('2d')
-  g.imageSmoothingQuality = 'high'
-  g.drawImage(img, 0, 0, c.width, c.height)
-  return new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('PNG encoding failed'))), 'image/png'))
-}
-function save(blob, name) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = name
-  document.body.append(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000)
-}
-async function download(i, btn) {
-  const label = btn?.lastChild?.textContent
-  if (btn) { btn.disabled = true; btn.lastChild.textContent = 'Rendering…' }
-  const name = `scribedeck-slide-${i + 1}-${SLIDES[i].id}-${SL.W * slideScale}x${SL.H * slideScale}`
-  try {
-    save(await rasterise(i), name + '.png')
-  } catch (err) {
-    // A browser that refuses to export a canvas drawn from an SVG still gets the vector slide.
-    console.warn('PNG export failed, saving SVG instead', err)
-    save(new Blob([slideSVG(i)], { type: 'image/svg+xml' }), name + '.svg')
-  } finally {
-    if (btn) { btn.disabled = false; btn.lastChild.textContent = label }
-  }
-}
-toggle.addEventListener('click', () => {
-  const open = grid.hidden
-  if (open && !grid.children.length) buildGrid()
-  grid.hidden = !open
-  allBtn.hidden = !open
-  toggle.setAttribute('aria-expanded', String(open))
-})
-grid.addEventListener('click', (e) => { const b = e.target.closest('[data-dl]'); if (b) download(+b.dataset.dl, b) })
-allBtn.addEventListener('click', async () => { for (let i = 0; i < SLIDES.length; i++) await download(i, grid.querySelector(`[data-dl="${i}"]`)) })
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
-  slideScale = +b.dataset.scale
-  document.querySelectorAll('.seg button').forEach((o) => o.setAttribute('aria-checked', String(o === b)))
-}))
-
-// Deep links: ?at=2:7.8 opens the demo paused at chapter 2, 7.8 s (theme via &theme=dark);
-// ?slide=3 shows that portfolio slide alone, full size.
+// Deep link: ?at=2:7.8 opens the demo paused at chapter 2, 7.8 s (theme via &theme=dark).
 const params = new URLSearchParams(location.search)
 mount()
 if (params.has('at')) {
@@ -1526,14 +1243,6 @@ if (params.has('at')) {
     onChapter()
     render()
   }
-}
-if (params.has('slide')) {
-  const i = Math.min(SLIDES.length, Math.max(1, +params.get('slide') || 1)) - 1
-  document.body.innerHTML = slideSVG(i)
-  document.body.style.margin = '0'
-  const svg = document.body.firstElementChild
-  svg.setAttribute('width', '100%')
-  svg.removeAttribute('height')
 }
 </script>
 </body>

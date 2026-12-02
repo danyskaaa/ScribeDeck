@@ -52,7 +52,7 @@
   </tr>
 </table>
 
-> The [live demo](https://danyskaaa.github.io/ScribeDeck/) is an animated walkthrough of these features on a simulated tablet. It also exports the screenshots above as PNG portfolio slides.
+> The [live demo](https://danyskaaa.github.io/ScribeDeck/) is an animated walkthrough of these features on a simulated tablet with a stylus.
 
 ## Under the hood
 
